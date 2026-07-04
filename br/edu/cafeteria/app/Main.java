@@ -224,7 +224,7 @@ public class Main {
         
         }while (continuar.equals("SIM"));
 
-        System.out.println("Agradeço pela compra. Até logo!");
+        System.out.println("Agradecemos pela compra. Até logo!");
         scanner.close();
     }
 }
