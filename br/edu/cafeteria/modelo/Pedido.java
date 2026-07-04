@@ -24,10 +24,6 @@ public class Pedido {
         this.descontoManual = 0.0;
     }
 
-    public void adicionarProduto(Produto produto) throws EstoqueInsuficienteException { // sobrecarga
-        adicionarProduto(produto, 1);
-    }
-
     public void adicionarProduto(Produto produto, int quantidade) throws EstoqueInsuficienteException {
         if (produto == null) {
             throw new IllegalArgumentException("O produto não pode ser nulo.");
@@ -56,14 +52,6 @@ public class Pedido {
         } else {
             itens.add(new ItemPedido(produto, quantidade));
         }
-    }
-
-    public void adicionarItem(Produto produto) throws EstoqueInsuficienteException { // sobrecarga
-        adicionarProduto(produto, 1);
-    }
-
-    public void adicionarItem(Produto produto, int quantidade) throws EstoqueInsuficienteException {
-        adicionarProduto(produto, quantidade);
     }
 
     public double calcularValorTotal() {
