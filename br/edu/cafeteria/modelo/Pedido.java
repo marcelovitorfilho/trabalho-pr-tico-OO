@@ -65,17 +65,17 @@ public class Pedido {
     }
 
     public int calcularTempoPreparo() {
-    int maiorTempo = 0;
+        int maiorTempo = 0;
 
-    for (ItemPedido item : itens) {
-        if (item.getProduto() instanceof Comida) {
-            Comida comida = (Comida) item.getProduto();
-            
-            if (comida.getTempoPreparoMinutos() > maiorTempo) {
-                maiorTempo = comida.getTempoPreparoMinutos();
+        for (ItemPedido item : itens) {
+            if (item.getProduto() instanceof Comida) {
+                Comida comida = (Comida) item.getProduto();
+                
+                if (comida.getTempoPreparoMinutos() > maiorTempo) {
+                    maiorTempo = comida.getTempoPreparoMinutos();
+                }
             }
         }
-    }
 
     return maiorTempo;
     }
