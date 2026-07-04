@@ -219,7 +219,17 @@ public class Main {
             System.out.println("Erro ao finalizar pedido: " + erro.getMessage());
         }
 
-        System.out.println("Deseja realizar outra compra ? (sim ou nao ?): ");
+        int tempoPreparo = pedido.calcularTempoPreparo();
+
+        if (tempoPreparo > 0) {
+            System.out.println("Seu pedido ficará pronto em aproximadamente " + tempoPreparo + " minutos.");
+            System.out.println("Deseja realizar outra compra ? (sim ou nao ?): ");
+        } 
+        else {
+            System.out.println("Seu pedido ficará pronto em poucos segundos.");
+            System.out.println("Deseja realizar outra compra ? (sim ou nao ?):");
+        }
+
         continuar = scanner.nextLine().trim().toUpperCase();
         
         }while (continuar.equals("SIM"));

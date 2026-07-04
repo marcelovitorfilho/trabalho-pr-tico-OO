@@ -64,6 +64,22 @@ public class Pedido {
         return Math.max(0.0, total - descontoManual);
     }
 
+    public int calcularTempoPreparo() {
+    int maiorTempo = 0;
+
+    for (ItemPedido item : itens) {
+        if (item.getProduto() instanceof Comida) {
+            Comida comida = (Comida) item.getProduto();
+            
+            if (comida.getTempoPreparoMinutos() > maiorTempo) {
+                maiorTempo = comida.getTempoPreparoMinutos();
+            }
+        }
+    }
+
+    return maiorTempo;
+    }
+
     public void finalizarPedido(boolean usarXpComoPagamento)
             throws EstoqueInsuficienteException, PontosInsuficientesException {
 
