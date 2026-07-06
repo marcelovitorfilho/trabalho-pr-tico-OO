@@ -15,6 +15,10 @@ public class Pedido {
     private double descontoManual;
 
     public Pedido(String atendente, Cliente cliente) {
+        if (atendente == null || atendente.trim().isEmpty()) {
+            throw new IllegalArgumentException("O nome do atendente não pode ser vazio.");
+        }
+
         this.numeroIdentificacao = proximoNumero;
         proximoNumero++;
 
@@ -27,7 +31,7 @@ public class Pedido {
     public void adicionarItem(Produto produto) throws EstoqueInsuficienteException {
             adicionarItem(produto, 1);
     }
-    
+
     public void adicionarItem(Produto produto, int quantidade) throws EstoqueInsuficienteException {
         if (produto == null) {
             throw new IllegalArgumentException("O produto não pode ser nulo.");
@@ -121,7 +125,7 @@ public class Pedido {
     }
 
     public List<ItemPedido> getItens() {
-        return this.itens;
+        return new ArrayList<>(this.itens);
     }
 
     public int getNumeroIdentificacao() {

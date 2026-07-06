@@ -9,6 +9,22 @@ public class Produto {
     private int quantidadeEstoque;
 
     public Produto(String codigo, String nome, double precoBase, int quantidadeEstoque) {
+        if (codigo == null || codigo.trim().isEmpty()) {
+            throw new IllegalArgumentException("O código do produto não pode ser vazio.");
+        }
+
+        if (nome == null || nome.trim().isEmpty()) {
+            throw new IllegalArgumentException("O nome do produto não pode ser vazio.");
+        }
+
+        if (precoBase < 0) {
+            throw new IllegalArgumentException("O preço do produto não pode ser negativo.");
+        }
+
+        if (quantidadeEstoque < 0) {
+            throw new IllegalArgumentException("A quantidade em estoque não pode ser negativa.");
+        }
+
         this.codigo = codigo;
         this.nome = nome;
         this.precoBase = precoBase;

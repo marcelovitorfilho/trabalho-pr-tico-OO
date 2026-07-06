@@ -7,6 +7,11 @@ public class Comida extends Produto {
 
     public Comida(String codigo, String nome, double precoBase, int quantidadeEstoque, int tempoPreparoMinutos, boolean vegano, boolean semGluten) {
         super(codigo, nome, precoBase, quantidadeEstoque);
+
+        if (tempoPreparoMinutos < 0) {
+            throw new IllegalArgumentException("O tempo de preparo não pode ser negativo.");
+        }
+
         this.tempoPreparoMinutos = tempoPreparoMinutos;
         this.vegano = vegano;
         this.semGluten = semGluten;
