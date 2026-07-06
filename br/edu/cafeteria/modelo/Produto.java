@@ -56,6 +56,10 @@ public class Produto {
     }
 
     public void setQuantidadeEstoque(int quantidadeEstoque) {
-        this.quantidadeEstoque = quantidadeEstoque;
+    if (quantidadeEstoque < 0) {
+        throw new IllegalArgumentException("A quantidade em estoque não pode ser negativa.");
     }
+
+    this.quantidadeEstoque = quantidadeEstoque;
+}
 }
