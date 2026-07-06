@@ -158,7 +158,7 @@ public class Main {
                 scanner.nextLine();
 
                 try {
-                    pedido.adicionarProduto(produtoEscolhido, quantidade);
+                    pedido.adicionarItem(produtoEscolhido, quantidade);
                     System.out.println("Produto adicionado ao pedido.");
                 }
                 catch (EstoqueInsuficienteException | IllegalArgumentException erro) {

@@ -24,7 +24,11 @@ public class Pedido {
         this.descontoManual = 0.0;
     }
 
-    public void adicionarProduto(Produto produto, int quantidade) throws EstoqueInsuficienteException {
+    public void adicionarItem(Produto produto) throws EstoqueInsuficienteException {
+            adicionarItem(produto, 1);
+    }
+    
+    public void adicionarItem(Produto produto, int quantidade) throws EstoqueInsuficienteException {
         if (produto == null) {
             throw new IllegalArgumentException("O produto não pode ser nulo.");
         }

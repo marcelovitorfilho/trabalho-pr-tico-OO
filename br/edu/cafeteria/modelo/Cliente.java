@@ -6,7 +6,8 @@ public abstract class Cliente {
     private String nome;
     private String cpf;
     private int saldoXP;
-
+    private static final int TAXA_CONVERSAO_XP = 10;
+    
     public Cliente(String nome, String cpf, int saldoXP) {
         this.nome = nome;
         this.cpf = cpf;
@@ -37,7 +38,7 @@ public abstract class Cliente {
     }
 
     public void pagarComXp(double valorCompra) throws PontosInsuficientesException {
-        int pontosNecessarios = (int) Math.ceil(valorCompra * 10);
+        int pontosNecessarios = (int) Math.ceil(valorCompra * TAXA_CONVERSAO_XP);
 
         if (saldoXP < pontosNecessarios) {
             throw new PontosInsuficientesException("XP insuficiente para pagar o pedido.");
